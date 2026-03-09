@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOC Security Dashboard - Kab. Tulang Bawang</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<div class="header-area">
+    <img id="logoImg" src="isi logo company  kamu" crossorigin="anonymous">
+    <div>
+        <h1>SOC Security Dashboard</h1>
+        <p style="margin:0; color: #94a3b8;">isi nama company kamu</p>
+    </div>
+</div>
+
+<div class="controls">
+    <input type="file" id="jsonFiles" multiple accept=".json">
+    <button id="generateBtn">Download Full PDF Report</button>
+</div>
+
+<div class="stats">
+    <div class="stat"><h2 id="totalAttack">0</h2><p>Total Attack</p></div>
+    <div class="stat"><h2 id="totalIP">0</h2><p>Unique IP</p></div>
+    <div class="stat"><h2 id="totalCountry">0</h2><p>Countries</p></div>
+    <div class="stat"><h2 id="topRule">-</h2><p>Top Attack</p></div>
+</div>
+
+<div class="container">
+    <div class="card"><h3>Attack by Rule</h3><canvas id="ruleChart"></canvas></div>
+    <div class="card"><h3>Attack by Country</h3><canvas id="countryChart"></canvas></div>
+    <div class="card"><h3>Top Attacker IP</h3><canvas id="ipChart"></canvas></div>
+    <div class="card"><h3>Attack by Domain</h3><canvas id="hostChart"></canvas></div>
+    <div class="card"><h3>Top Targeted Path</h3><canvas id="pathChart"></canvas></div>
+    <div class="card"><h3>Top Attacker ASN</h3><canvas id="asnChart"></canvas></div>
+</div>
+
+<div class="card">
+    <h3>Attack Logs (Preview 100)</h3>
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr><th>Time</th><th>IP</th><th>Country</th><th>Domain</th><th>Rule</th></tr>
+            </thead>
+            <tbody id="logTable"></tbody>
+        </table>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
